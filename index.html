@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQ Тест</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="card">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>IQ Тест</h1>
+                </div>
+                <div class="card-content">
+                    <h2>Таны оюун ухааны түвшин</h2>
+                    <p>Энэхүү тест нь 25 асуулттай</p>
+                   <!--  <ul class="test-features">
+                        <li><i class="fas fa-shapes"></i> Дүрслэл, хэв маяг</li>
+                        <li><i class="fas fa-sort-amount-down"></i> Цуваа, дараалал</li>
+                        <li><i class="fas fa-cogs"></i> Логик сэтгэлгээ</li>
+                        <li><i class="fas fa-sync-alt"></i> Дүрсийн эргэлт</li>
+                        <li><i class="fas fa-puzzle-piece"></i> Тоон оньсого</li>
+                    </ul> -->
+                   <!--  <div class="instructions">
+                        <h3><i class="fas fa-info-circle"></i> Заавар</h3>
+                        <p>• Асуулт бүрт 4 боломжит хариулт байна</p>
+                        <p>• Зөвхөн нэг хариултыг сонгох боломжтой</p>
+                        <p>• Хариултаа өөрчилж болно</p>
+                        <p>• Тест дундуур түр зогсоох боломжгүй</p>
+                    </div> -->
+                    <button id="start-btn" class="btn-primary">
+                        <i class="fas fa-play"></i> Тест эхлүүлэх
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="question-screen" class="screen">
+            <div class="card">
+                <div class="progress-header">
+                    <div class="progress-info">
+                        <span>Асуулт <span id="current-question">1</span> / <span id="total-questions">25</span></span>
+                        <span id="progress-percent">4%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="question-container">
+                    <h2 id="question-text"></h2>
+                    <div id="options-container" class="options-container">
+                        <!-- Options will be generated here -->
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button id="next-btn" class="btn-primary" disabled>
+                        Дараагийн асуулт <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="card">
+                <div class="result-header">
+                    <div class="logo">
+                        <i class="fas fa-brain"></i>
+                        <h1>IQ Тест - Үр дүн</h1>
+                    </div>
+                </div>
+                
+                <div class="card-content">
+                    <div class="score-card">
+                        <div class="score-circle">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <circle class="score-circle-bg" cx="60" cy="60" r="54" stroke-width="12"></circle>
+                                <circle id="score-circle-progress" class="score-circle-progress" cx="60" cy="60" r="54" stroke-width="12" 
+                                    stroke-dasharray="339.292" stroke-dashoffset="339.292"></circle>
+                            </svg>
+                            <div class="score-text">
+                                <span id="score-percent">0%</span>
+                            </div>
+                        </div>
+                        <div class="score-info">
+                            <h2 id="result-title">Таны авсан хувь</h2>
+                            <p id="result-description"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="result-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Зөв хариулт</span>
+                            <span id="correct-count" class="summary-value">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Буруу хариулт</span>
+                            <span id="incorrect-count" class="summary-value">0</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Нийт асуулт</span>
+                            <span id="total-count" class="summary-value">25</span>
+                        </div>
+                    </div>
+                    
+                    <div id="answers-review" class="answers-review">
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button id="restart-btn" class="btn-primary">
+                            <i class="fas fa-redo"></i> Дахин эхлүүлэх
+                        </button>
+                        <button id="home-btn" class="btn-secondary">
+                            <i class="fas fa-home"></i> Нүүр хуудас
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
